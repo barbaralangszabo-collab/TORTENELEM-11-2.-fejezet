@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dualizmus Kora - Interaktív Tananyag</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.5.95/css/materialdesignicons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-700: #B45309;
+            --primary-500: #F4A329;
+            --bg-paper: #FFF7F2;
+            --surface: #FFFFFF;
+            --border: #E6E9EF;
+            --text-main: #1F2937;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-paper);
+            color: var(--text-main);
+            background-image: url('https://www.transparenttextures.com/patterns/beige-paper.png');
+        }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        
+        .nav-btn { transition: all 0.3s ease; border-bottom: 3px solid transparent; font-size: 1.1rem; font-weight: 600; white-space: nowrap; }
+        .nav-btn.active { color: var(--primary-700); border-bottom-color: var(--primary-700); font-weight: 800; }
+        
+        .card { background: var(--surface); border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .keyword { color: var(--primary-700); font-weight: 700; border-bottom: 1px dashed var(--primary-500); }
+        
+        .selected { background-color: #FEF3C7 !important; border-color: #F59E0B !important; font-weight: 600; }
+        .option-btn { border: 1px solid var(--border); transition: 0.2s; text-align: left; padding: 14px; border-radius: 8px; width: 100%; margin-bottom: 8px; font-size: 1rem; }
+        .option-btn:hover { background-color: #FFFBEB; border-color: var(--primary-500); }
+        
+        .stepper-btn { background: var(--primary-700); color: white; padding: 10px 24px; border-radius: 9999px; display: flex; align-items: center; gap: 8px; font-weight: 600; }
+        .summary-box { border-left: 4px solid var(--primary-500); padding-left: 1.5rem; margin-bottom: 2rem; }
+        
+        .timeline-item { border-left: 2px solid var(--primary-500); padding-left: 20px; position: relative; padding-bottom: 20px; }
+        .timeline-item::before { content: ""; position: absolute; left: -9px; top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--primary-700); border: 2px solid white; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="p-8 text-center bg-white border-b border-orange-200 shadow-sm">
+        <h1 class="text-4xl font-bold text-amber-900">A Dualizmus Kora (1867–1914)</h1>
+        <p class="text-amber-700 italic text-lg">Átfogó történeti összefoglaló és interaktív tudástár</p>
+    </header>
+
+    <nav class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-orange-100 flex overflow-x-auto p-4 justify-start md:justify-center gap-6">
+        <button onclick="showSection('intro')" id="btn-intro" class="nav-btn px-2">Összefoglaló</button>
+        <button onclick="showSection('timeline')" id="btn-timeline" class="nav-btn px-2">Idővonal</button>
+        <button onclick="showSection('fun')" id="btn-fun" class="nav-btn px-2 text-pink-700">Érdekességek</button>
+        <button onclick="showSection('glossary')" id="btn-glossary" class="nav-btn px-2">Fogalomtár</button>
+        <button onclick="showSection('glossaryTask')" id="btn-glossaryTask" class="nav-btn px-2">Fogalom-Teszt</button>
+        <button onclick="showSection('sources')" id="btn-sources" class="nav-btn px-2">Forráselemzés</button>
+        <button onclick="showSection('logic')" id="btn-logic" class="nav-btn px-2 text-blue-800">Összefüggések</button>
+        <button onclick="showSection('quiz')" id="btn-quiz" class="nav-btn px-2 font-bold">Nagy Kvíz</button>
+    </nav>
+
+    <main class="container mx-auto max-w-5xl p-6 flex-grow">
+        
+        <section id="intro" class="section-content">
+            <div class="card p-12">
+                <h2 class="text-4xl mb-10 text-amber-900 border-b-2 border-amber-100 pb-4">Történeti Szintézis</h2>
+                <div class="space-y-10 text-lg leading-relaxed text-justify text-gray-800">
+                    <div class="summary-box">
+                        <h3 class="font-bold text-amber-800 text-2xl mb-4">A Kiegyezés: Politikai kompromisszum és reálunió</h3>
+                        <p>Az 1867-es <span class="keyword">Kiegyezés</span> alapvetően változtatta meg a birodalom szerkezetét. A politikai elit felismerte, hogy a passzív ellenállás fenntarthatatlan, az osztrák vezetés pedig a külső vereségek után belső stabilitásra vágyott. Létrejött az Osztrák–Magyar Monarchia, ahol a két államot a közös uralkodó mellett a három legfontosabb tárca – a <span class="keyword">hadügy</span>, a <span class="keyword">külügy</span> és a <span class="keyword">pénzügy</span> – kapcsolta össze elválaszthatatlan egységbe.</p>
+                    </div>
+
+                    <div class="summary-box">
+                        <h3 class="font-bold text-amber-800 text-2xl mb-4">Gazdasági fellendülés és modernizáció</h3>
+                        <p>Az ország modernizációjának motorjává a robbanásszerű <span class="keyword">vasútépítés</span> vált, amelynek kiépítése Baross Gábor, a „vasminiszter” nevéhez kötődik. A sűrű vasúthálózat nemcsak a belső piacokat kapcsolta össze, hanem lehetővé tette a magyar <span class="keyword">malomipar</span> világméretű expanzióját is, miközben Budapestet a térség meghatározó európai kereskedelmi központjává emelte.</p>
+                    </div>
+
+                    <div class="summary-box">
+                        <h3 class="font-bold text-amber-800 text-2xl mb-4">Társadalmi kettősség: A torlódó társadalom</h3>
+                        <p>Ebben a korban alakult ki az úgynevezett <span class="keyword">torlódó társadalom</span>. Ez azt jelenti, hogy az országban egyszerre volt jelen a régi és az új világ: a hagyományaikhoz ragaszkodó nemesek és a földjüket vesztett, hivatalnoknak állt <span class="keyword">dzsentrik</span> mellett már ott volt a modern városi polgárság és a gyári munkásság is. Bár egy országban éltek, az életmódjuk és a szemléletük nagyon különbözött egymástól.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline" class="section-content hidden">
+            <div class="card p-12">
+                <h2 class="text-3xl mb-8 text-amber-900 border-b-2 border-amber-100 pb-2">A korszak kronológiája</h2>
+                
+                <div class="mt-8 space-y-2">
+                    <div class="timeline-item">
+                        <span class="font-bold text-amber-700">1867</span>
+                        <p class="font-semibold text-gray-800">A Kiegyezés. Létrejön az Osztrák–Magyar Monarchia.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="font-bold text-amber-700">1868</span>
+                        <p class="font-semibold text-gray-800">Nemzetiségi és népiskolai törvény (Eötvös József).</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="font-bold text-amber-700">1873</span>
+                        <p class="font-semibold text-gray-800">Pest, Buda és Óbuda egyesítése: Budapest születése.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="font-bold text-amber-700">1875–1890</span>
+                        <p class="font-semibold text-gray-800">Tisza Kálmán miniszterelnöksége (a „generális”).</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="font-bold text-amber-700">1896</span>
+                        <p class="font-semibold text-gray-800">Millenniumi ünnepségek és a kisföldalatti átadása.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="font-bold text-amber-700">1907</span>
+                        <p class="font-semibold text-gray-800">Lex Apponyi: iskolai törvények a magyarosítás jegyében.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="font-bold text-amber-700">1914</span>
+                        <p class="font-semibold text-gray-800">Szarajevói merénylet – az első világháború kezdete és a korszak vége.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="fun" class="section-content hidden">
+            <h2 class="text-3xl mb-8 text-center text-pink-800 font-bold">Kulturális érdekességek</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card p-8 border-t-4 border-pink-500">
+                    <h3 class="font-bold text-xl mb-4">A Millennium büszkesége</h3>
+                    <p>Budapesten alig két év alatt épült meg a „földalatti” az 1896-os ünnepségekre. Ez volt a kontinens első villamos hajtású földalatti vasútja, amellyel a magyar főváros megelőzte Párizst és Berlint is. A vonal ma is az akkori fényét őrzi.</p>
+                </div>
+                <div class="card p-8 border-t-4 border-pink-500">
+                    <h3 class="font-bold text-xl mb-4">Erzsébet királyné (Sissi)</h3>
+                    <p>Sissi nemcsak a szépségéről volt híres, hanem a magyarok iránti őszinte szeretetéről is. Megtanult magyarul, és gyakran tartózkodott Gödöllőn. Kulcsszerepe volt abban, hogy az uralkodó és a magyar politikusok végül békét kötöttek egymással.</p>
+                </div>
+                <div class="card p-8 border-t-4 border-pink-500">
+                    <h3 class="font-bold text-xl mb-4">A kávéházak aranykora</h3>
+                    <p>A századfordulón Budapest a „kávéházak városa” volt. Nemcsak kávézni jártak ide az emberek: a kávéház volt a második otthonuk, a politikai vitaestek helyszíne is. Az íróknak saját asztala volt, itt születtek leghíresebb műveik.</p>
+                </div>
+                <div class="card p-8 border-t-4 border-pink-500">
+                    <h3 class="font-bold text-xl mb-4">A világváros születése</h3>
+                    <p>Buda, Pest és Óbuda 1873-as egyesítésével egy dinamikusan fejlődő metropolisz jött létre. Néhány évtized alatt épültek fel a ma is csodált látványosságok: az Országház, a Halászbástya vagy az Opera, amelyek a korabeli Magyarország gazdagságát hirdették.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="glossary" class="section-content hidden">
+            <h2 class="text-2xl mb-8 text-center text-amber-900 font-bold">Kulcsfogalmak gyűjteménye</h2>
+            <div id="gl-list" class="grid md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <section id="task-panel" class="section-content hidden">
+            <div class="card p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 id="panel-title" class="text-2xl font-bold text-amber-900"></h2>
+                    <span id="panel-counter" class="bg-amber-100 text-amber-800 px-4 py-1 rounded-full font-bold"></span>
+                </div>
+                <div id="panel-body">
+                    <div id="panel-text" class="italic p-6 bg-orange-50 border-l-4 border-amber-400 mb-6 text-lg rounded-r-lg"></div>
+                    <p id="panel-q" class="font-bold mb-6 text-xl text-gray-800"></p>
+                    <div id="panel-options" class="grid gap-3"></div>
+                </div>
+                <div class="flex justify-between items-center mt-10 pt-6 border-t">
+                    <button onclick="changeIdx(-1)" class="stepper-btn"><i class="mdi mdi-arrow-left"></i> Előző</button>
+                    <button onclick="revealResult()" class="text-amber-700 underline font-bold hover:text-amber-900 transition">Ellenőrzés</button>
+                    <button onclick="changeIdx(1)" class="stepper-btn">Következő <i class="mdi mdi-arrow-right"></i></button>
+                </div>
+                <div id="panel-reveal" class="hidden mt-6 p-6 rounded-lg text-center font-bold text-lg shadow-inner"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const db = {
+            glossary: [
+                { t: "Kiegyezés", d: "1867-ben kötött kompromisszum a Habsburg-uralkodó és a magyar politikai vezetés között." },
+                { t: "Delegáció", d: "A közös minisztériumok (hadügy, külügy, pénzügy) felügyeletére létrehozott 60-60 fős parlamenti bizottság." },
+                { t: "Kvóta", d: "Az az arányszám, amely meghatározta, hogy Magyarország mekkora részt vállal a közös birodalmi kiadásokból." },
+                { t: "Dzsentri", d: "A birtokait vesztett, de nemesi öntudatát őrző réteg, amely jellemzően hivatali pályán próbált boldogulni." },
+                { t: "Torlódó társadalom", d: "A régi rendi világ és az új polgári korszak rétegeinek párhuzamos együttélése." },
+                { t: "Lex Apponyi", d: "1907-es törvény, amely kötelezővé tette a magyar nyelv oktatását minden iskolában." },
+                { t: "Előszentesítési jog", d: "Az uralkodó joga arra, hogy a törvényjavaslatokat láttamozza, mielőtt azok a parlament elé kerülnének." },
+                { t: "Millennium", d: "A magyar honfoglalás ezredik évfordulója alkalmából rendezett hatalmas ünnepségsorozat 1896-ban." },
+                { t: "Vámunió", d: "A Monarchia két fele közötti közös vámterület, amely biztosította a szabad kereskedelmet a birodalmon belül." },
+                { t: "Passzív ellenállás", d: "A szabadságharc utáni taktika: a magyarok nem vállaltak hivatalt és nem működtek együtt a bécsi kormánnyal." }
+            ],
+            sources: [
+                { t: "„Magyarország és az osztrák tartományok között vámszövetség áll fenn, mely 10 évenként megújítandó.”", q: "Melyik egyezmény rögzítette ezt a gazdasági kapcsolatot?", o: ["Politikai kiegyezés", "Gazdasági kiegyezés", "Októberi diploma", "Húsvéti cikk"], c: 1 },
+                { t: "„A hadsereg egységes vezénylete és belső szervezete az uralkodó kizárólagos jogköre marad.”", q: "Melyik törekvés maradt így megoldatlan a magyarok számára?", o: ["Pénzügyi felügyelet", "Önálló magyar nemzeti haderő", "Külügyi képviselet", "A közös uralkodó választása"], c: 1 },
+                { t: "„Minden gyermek köteles az elemi iskolában a magyar nyelvet elsajátítani.” (1907)", q: "Melyik oktatási törvényhez köthető ez az idézet?", o: ["Nemzetiségi törvény", "Lex Apponyi", "Eötvös-féle iskolatörvény", "Cselédtörvény"], c: 1 },
+                { t: "„Pest, Buda és Óbuda egyesítése révén a nemzetnek méltó és modern központja született.”", q: "Melyik évszám jelöli a főváros egyesítését?", o: ["1867", "1873", "1896", "1905"], c: 1 },
+                { t: "„Közös ügyeknek tekintendő a hadügy, a külügy és az ezeket finanszírozó pénzügy.”", q: "Mi volt a dualista állam alapvető szervezeti formája?", o: ["Perszonálunió", "Reálunió", "Föderáció", "Abszolutizmus"], c: 1 },
+                { t: "„A régi vármegyei nemesség hivatalt vállalva mentette át befolyását az új rendszerbe.”", q: "Kikre utal ez a leírás?", o: ["Nagypolgárság", "Dzsentrik", "Arisztokraták", "Proletárok"], c: 1 },
+                { t: "„Az ország ezeréves fennállását méltó fénnyel és technikai csodákkal kell megünnepelni.”", q: "Melyik eseményre utal a szöveg?", o: ["Kiegyezés", "Millennium", "Városegyesítés", "Iparosítás"], c: 1 },
+                { t: "„Baross Gábor zónatarifái elérhetővé tették az utazást a szélesebb rétegek számára is.”", q: "Melyik ágazat 'vasminisztere' volt ő?", o: ["Bányászat", "Vasút", "Mezőgazdaság", "Hajózás"], c: 1 },
+                { t: "„A Millenniumi Földalatti Vasút a modern technológia európai szintű diadala.”", q: "Melyik nagyvárost előzte meg ezzel Budapest a kontinensen belül?", o: ["London", "Párizs", "Moszkva", "Róma"], c: 1 },
+                { t: "„A Pragmatica Sanctio biztosítja, hogy a két állam elválaszthatatlanul összetartozik.”", q: "Melyik évszázadban hozták meg ezt a törvényt, amelyre a kiegyezés épült?", o: ["17. század", "18. század", "19. század", "16. század"], c: 1 }
+            ],
+            logic: [
+                { q: "Hogyan járult hozzá a politikai nyugalom a magyar gazdaság fellendüléséhez?", o: ["Nem volt hatása", "Bizalmat ébresztett a befektetőkben", "Betiltották a külföldi árukat", "Csökkentették a munkabéreket"], c: 1 },
+                { q: "Miért volt kulcsfontosságú a vasút a malomipar számára?", o: ["Mert gőzzel mentek a vonatok", "A gabona gyors és olcsó szállítása miatt", "A bányászat segítése miatt", "A nemesek utaztatása miatt"], c: 1 },
+                { q: "Milyen folyamat vezetett a dzsentri réteg kialakulásához?", o: ["A parasztok meggazdagodása", "A nemesi birtokok eladósodása és elvesztése", "A királyi címek osztogatása", "A városi polgárok nemesítése"], c: 1 },
+                { q: "Miért nehezítette az osztrák ipar a magyar könnyűipar fejlődését?", o: ["Mert tilos volt gyárat építeni", "A fejlettebb osztrák gyárakkal nehéz volt versenyezni", "Nem volt elég magyar munkás", "A vámok túl magasak voltak"], c: 1 },
+                { q: "Mi volt a célja a magyar kormányoknak a magyarosítással?", o: ["Az idegen nyelvtanulás segítése", "Az egységes magyar nemzetállam megteremtése", "A népesség csökkentése", "A turizmus fejlesztése"], c: 1 },
+                { q: "Hogyan függött össze az írás-olvasás tudása az iparosodással?", o: ["Csak a papírmunka miatt", "A gépek kezeléséhez tanult munkaerőre volt szükség", "Nem függött össze", "A munkásoknak újságot kellett olvasniuk"], c: 1 },
+                { q: "Miért okozott feszültséget a 'közös ügyek' rendszere?", o: ["Mert drága volt a posta", "A magyar önállóság korlátozását látták benne", "Senki nem értette a szabályokat", "Túl kevés volt a minisztérium"], c: 1 },
+                { q: "Hogyan vált Budapest a Monarchia második központjává?", o: ["Csak a Parlament miatt", "A gyors népességnövekedés és ipari fejlődés révén", "Mert az uralkodó oda költözött", "A mezőgazdaság miatt"], c: 1 },
+                { q: "Miért vált élesebbé a nemzetiségi kérdés a századfordulón?", o: ["Mert elvették a jogaikat", "A nemzetiségek saját autonómiát és jogokat követeltek", "Mert el akartak vándorolni", "Nem volt feszültség"], c: 1 },
+                { q: "Milyen szerepet játszott a gabonakereskedelem a modernizációban?", o: ["Csak az élelmezésben", "A kivitelből befolyó pénzt ipari fejlesztésekre költötték", "Gátolta az ipar fejlődését", "Nem volt jelentősége"], c: 1 }
+            ],
+            quiz: [
+                { q: "Melyik évben jött létre a kiegyezés?", o: ["1848", "1867", "1873", "1896"], c: 1 },
+                { q: "Ki volt az uralkodó a dualizmus nagy részében?", o: ["Mária Terézia", "I. Ferenc József", "IV. Károly", "II. Lipót"], c: 1 },
+                { q: "Mi NEM tartozott a közös ügyek közé?", o: ["Hadügy", "Oktatásügy", "Külügy", "Pénzügy"], c: 1 },
+                { q: "Kit nevezünk a 'haza bölcsének'?", o: ["Kossuth Lajos", "Deák Ferenc", "Széchenyi István", "Eötvös József"], c: 1 },
+                { q: "Melyik évben egyesült Pest, Buda és Óbuda?", o: ["1867", "1873", "1896", "1905"], c: 1 },
+                { q: "Ki volt a vasúthálózat fejlesztéséért felelős 'vasminiszter'?", o: ["Tisza István", "Baross Gábor", "Andrássy Gyula", "Wekerle Sándor"], c: 1 },
+                { q: "Mit határozott meg a kvóta?", o: ["A választók számát", "A közös költségek fizetésének arányát", "A sereg létszámát", "A búza árát"], c: 1 },
+                { q: "Milyen alkalomból adták át a kisföldalattit?", o: ["Uralkodói esküvő", "Millennium", "Városegyesítés", "A háború vége"], c: 1 },
+                { q: "Melyik réteget alkották az elszegényedett nemesek?", o: ["Nagypolgárság", "Dzsentrik", "Proletárok", "Jobbágyok"], c: 1 },
+                { q: "Melyik város volt a Monarchia másik fővárosa?", o: ["Prága", "Bécs", "Zágráb", "Pozsony"], c: 1 },
+                { q: "Ki volt a kiegyezés utáni első magyar miniszterelnök?", o: ["Tisza Kálmán", "Andrássy Gyula", "Batthyány Lajos", "Apponyi Albert"], c: 1 },
+                { q: "Melyik iparágunk volt világszínvonalú?", o: ["Autógyártás", "Malomipar", "Textilipar", "Hajóépítés"], c: 1 },
+                { q: "Mi a reálunió lényege?", o: ["Csak a király személye közös", "Közös uralkodó és közös intézmények", "Két teljesen külön állam", "Az egyik ország beolvasztása"], c: 1 },
+                { q: "Ki alkotta meg a 1868-as népiskolai törvényt?", o: ["Eötvös József", "Deák Ferenc", "Kossuth Lajos", "Széchenyi István"], c: 0 },
+                { q: "Mit jelentett az előszentesítés?", o: ["Helyi szavazás", "A király előzetes engedélye a törvényekhez", "Templomi jóváhagyás", "Utólagos vétójog"], c: 1 },
+                { q: "Melyik párt vezette az országot a 'generális' idején?", o: ["Ellenzéki Párt", "Szabadelvű Párt", "Néppárt", "Munkáspárt"], c: 1 },
+                { q: "Mi volt a Monarchia közös pénzneme 1892 után?", o: ["Forint", "Korona", "Tallér", "Dukát"], c: 1 },
+                { q: "Hogyan nevezték a közös ügyek vitelének ellenőrző szerveit?", o: ["Parlament", "Delegációk", "Vármegyék", "Tanácsok"], c: 1 },
+                { q: "Ki volt a korszak meghatározó miniszterelnöke 1875 és 1890 között?", o: ["Tisza István", "Tisza Kálmán", "Wekerle Sándor", "Bánffy Dezső"], c: 1 },
+                { q: "Milyen volt a választójog Magyarországon ebben a korban?", o: ["Általános és titkos", "Cenzusos (vagyonhoz kötött)", "Csak a nemesek szavaztak", "Csak a városiak szavaztak"], c: 1 }
+            ]
+        };
+
+        let currentType = "";
+        let currentIdx = 0;
+        let selectedAnswers = {};
+
+        function showSection(id) {
+            document.querySelectorAll('.section-content').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            if(document.getElementById('btn-' + id)) document.getElementById('btn-' + id).classList.add('active');
+
+            if (id === 'intro' || id === 'fun' || id === 'glossary' || id === 'timeline') {
+                document.getElementById(id).classList.remove('hidden');
+                if (id === 'glossary') renderGlossary();
+            } else {
+                document.getElementById('task-panel').classList.remove('hidden');
+                setupTask(id);
+            }
+        }
+
+        function renderGlossary() {
+            document.getElementById('gl-list').innerHTML = db.glossary.map(i => `<div class="card p-4"><strong>${i.t}:</strong> ${i.d}</div>`).join('');
+        }
+
+        function setupTask(type) {
+            currentType = type;
+            currentIdx = 0;
+            selectedAnswers = {};
+            const titles = { glossaryTask: "Fogalom-Teszt", sources: "Forráselemzés", logic: "Összefüggések", quiz: "Nagy Kvíz" };
+            document.getElementById('panel-title').innerText = titles[type];
+            renderTask();
+        }
+
+        function renderTask() {
+            const dataKey = currentType === 'glossaryTask' ? 'glossary' : currentType;
+            const data = db[dataKey];
+            const item = data[currentIdx];
+            
+            document.getElementById('panel-counter').innerText = `${currentIdx + 1} / ${data.length}`;
+            document.getElementById('panel-reveal').classList.add('hidden');
+            
+            if (currentType === 'glossaryTask') {
+                document.getElementById('panel-text').innerText = item.d;
+                document.getElementById('panel-q').innerText = "Válaszd ki a leíráshoz illő fogalmat!";
+                const opts = [...db.glossary].sort(() => 0.5 - Math.random()).slice(0, 4);
+                if (!opts.find(o => o.t === item.t)) opts[0] = item;
+                renderOptions(opts.sort(() => 0.5 - Math.random()).map(o => o.t), item.t);
+            } else {
+                document.getElementById('panel-text').style.display = item.t ? 'block' : 'none';
+                document.getElementById('panel-text').innerText = item.t || "";
+                document.getElementById('panel-q').innerText = item.q;
+                renderOptions(item.o, item.c);
+            }
+        }
+
+        function renderOptions(options, correct) {
+            const area = document.getElementById('panel-options');
+            area.innerHTML = options.map((o, i) => {
+                const val = typeof correct === 'number' ? i : o;
+                const isSelected = selectedAnswers[currentIdx] === val ? 'selected' : '';
+                return `<button onclick="selectOption('${val}')" class="option-btn ${isSelected}">${o}</button>`;
+            }).join('');
+        }
+
+        function selectOption(val) {
+            selectedAnswers[currentIdx] = val;
+            renderTask();
+        }
+
+        function changeIdx(dir) {
+            const dataKey = currentType === 'glossaryTask' ? 'glossary' : currentType;
+            const max = db[dataKey].length;
+            currentIdx = (currentIdx + dir + max) % max;
+            renderTask();
+        }
+
+        function revealResult() {
+            const dataKey = currentType === 'glossaryTask' ? 'glossary' : currentType;
+            const item = db[dataKey][currentIdx];
+            const div = document.getElementById('panel-reveal');
+            const userChoice = selectedAnswers[currentIdx];
+            const correct = (currentType === 'glossaryTask') ? item.t : item.o[item.c];
+
+            div.classList.remove('hidden', 'bg-green-100', 'bg-red-100', 'text-green-800', 'text-red-800');
+
+            if (userChoice == (typeof item.c === 'number' ? item.c : item.t)) {
+                div.innerHTML = `<i class="mdi mdi-check-circle"></i> Kiváló! A helyes válasz: ${correct}`;
+                div.classList.add('bg-green-100', 'text-green-800');
+            } else if (userChoice === undefined) {
+                div.innerHTML = "Még nem választottál választ!";
+                div.classList.add('bg-orange-50', 'text-orange-800');
+            } else {
+                div.innerHTML = `<i class="mdi mdi-alert-circle"></i> Nem találat. A helyes válasz: ${correct}`;
+                div.classList.add('bg-red-100', 'text-red-800');
+            }
+        }
+
+        window.onload = () => showSection('intro');
+    </script>
+</body>
+</html>
